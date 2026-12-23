@@ -901,7 +901,7 @@ async function getJSON(url, options = {}) {
   if (r.ok && data) return data;
   if (url.startsWith(ORS) && (r.status === 401 || r.status === 403)) throw new Error('OpenRouteService did not accept the key, or its daily limit is used up.');
   if (r.status === 429) throw new Error('The map service is busy. Wait a minute and try again.');
-  if (data?.error_code === 442 || data?.error?.code === 2009 || data?.error?.code === 2010) throw new Error('No route to that spot on the roads you chose. Try a spot closer to a road.');
+  if (data?.error_code === 442 || data?.error?.code === 2009 || data?.error?.code === 2010) throw new Error('No mileage for that spot. The road nearest to it may be private, gravel or closed to that vehicle. Click a nearby main road instead.');
   const detail = data && (data.error?.message || data.error);
   throw new Error('The map service returned an error' + (typeof detail === 'string' ? ': ' + detail : ' (' + r.status + ').'));
 }
